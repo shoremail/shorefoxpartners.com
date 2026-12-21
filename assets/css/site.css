@@ -1,0 +1,162 @@
+/* Shorefox Partners - site styles */
+
+@font-face { font-family: "Jost"; font-style: normal; font-weight: 400; font-display: swap; src: url("../fonts/jost-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Jost"; font-style: normal; font-weight: 500; font-display: swap; src: url("../fonts/jost-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "Jost"; font-style: normal; font-weight: 600; font-display: swap; src: url("../fonts/jost-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "EB Garamond"; font-style: normal; font-weight: 400; font-display: swap; src: url("../fonts/eb-garamond-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "EB Garamond"; font-style: italic; font-weight: 400; font-display: swap; src: url("../fonts/eb-garamond-latin-400-italic.woff2") format("woff2"); }
+@font-face { font-family: "EB Garamond"; font-style: normal; font-weight: 700; font-display: swap; src: url("../fonts/eb-garamond-latin-700-normal.woff2") format("woff2"); }
+@font-face { font-family: "Poppins"; font-style: normal; font-weight: 600; font-display: swap; src: url("../fonts/poppins-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Bodoni Moda"; font-style: italic; font-weight: 400; font-display: swap; src: url("../fonts/bodoni-moda-latin-400-italic.woff2") format("woff2"); }
+
+:root {
+  --ink: #2f2f2e;
+  --slate: #32444d;
+  --navy: #273654;
+  --tint: #e1eced;
+  --card: #f6f9f5;
+  --tan: #b07a42;
+  --rule: #9a9a9a;
+  --serif: "EB Garamond", "Bembo", Garamond, "Times New Roman", serif;
+  --sans: "Jost", "Futura", "Century Gothic", Arial, sans-serif;
+  --label: "Poppins", "Jost", Arial, sans-serif;
+  --wrap: 980px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; font-family: var(--serif); font-size: 20px; line-height: 1.75; color: var(--ink); background: #fff; }
+img, video { display: block; max-width: 100%; }
+a { color: inherit; }
+.wrap { width: 100%; max-width: var(--wrap); margin: 0 auto; padding: 0 24px; }
+.skip { position: absolute; left: -9999px; top: 0; background: #fff; padding: 8px 12px; z-index: 10; }
+.skip:focus { left: 8px; top: 8px; }
+
+/* Header */
+.site-header { background: #fff; text-align: center; padding: 24px 0 14px; }
+.site-header .logo { display: inline-block; }
+.site-header .logo img { width: 355px; height: auto; margin: 0 auto; }
+.site-header .rule { width: 230px; height: 1px; background: var(--rule); margin: 10px auto 16px; border: 0; }
+.site-nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 42px; }
+.site-nav a { font-family: var(--sans); font-size: 15px; letter-spacing: 0.02em; color: var(--ink); text-decoration: none; padding: 4px 0; border-bottom: 1px solid transparent; transition: border-color .2s; }
+.site-nav a:hover, .site-nav a[aria-current="page"] { border-bottom-color: var(--ink); }
+
+/* Headings */
+.h-section { font-family: var(--sans); font-weight: 400; font-variant-caps: small-caps; font-size: 38px; line-height: 1.25; letter-spacing: 0.03em; text-align: center; margin: 0 0 18px; color: var(--ink); }
+.h-sub { font-family: var(--sans); font-weight: 400; font-variant-caps: small-caps; font-size: 24px; letter-spacing: 0.03em; color: var(--slate); margin: 0 0 14px; }
+.lead { text-align: center; font-size: 20px; margin: 0 auto 40px; }
+.card-title { font-family: var(--label); font-weight: 600; font-size: 16px; letter-spacing: 0.01em; line-height: 1.35; color: var(--navy); margin: 0 0 14px; }
+
+/* Hero */
+.hero { position: relative; height: min(54vw, 640px); min-height: 380px; overflow: hidden; background: #6b6157 center / cover no-repeat; }
+.hero video, .hero .hero-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(0,0,0,0) 45%, rgba(0,0,0,.42) 100%); }
+.hero h1 { position: absolute; left: 0; right: 0; bottom: 36px; z-index: 1; margin: 0; padding: 0 20px; text-align: center; color: #fff; font-family: var(--sans); font-weight: 600; font-size: 45px; line-height: 1.25; letter-spacing: 0.05em; text-shadow: 0 2px 14px rgba(0,0,0,.35); }
+.hero h1 span { display: block; }
+
+/* Sections */
+.section { padding: 72px 0; }
+.section--tint { background: var(--tint); }
+.prose { max-width: 740px; margin: 0 auto; }
+.prose p { margin: 0 0 1.4em; }
+
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 44px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.card { background: var(--card); border: 1px solid var(--navy); border-radius: 5px; padding: 26px 26px 28px; }
+.card ul { margin: 0; padding-left: 1.1em; font-size: 18px; line-height: 1.8; }
+.card li { padding-left: 2px; }
+
+.benefit { text-align: center; padding: 30px 22px 30px; }
+.benefit .icon { height: 66px; display: flex; align-items: center; justify-content: center; margin-bottom: 18px; }
+.benefit .icon img { max-height: 66px; width: auto; }
+.benefit p { margin: 0; font-size: 18px; line-height: 1.45; }
+
+.quote { max-width: 780px; margin: 48px auto 0; background: var(--navy); color: #fff; padding: 34px 48px; text-align: center; }
+.quote blockquote { margin: 0; font-style: italic; font-size: 19px; line-height: 1.5; }
+.quote figcaption { margin-top: 14px; font-style: italic; font-size: 16px; }
+
+.criteria-intro { max-width: 780px; margin: 0 auto 36px; }
+.criteria { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 48px; }
+.criteria .h-sub { text-align: center; }
+.criteria ul { margin: 0; padding-left: 1.1em; font-size: 18px; line-height: 1.8; }
+
+.resource { display: flex; flex-direction: column; min-height: 270px; }
+.resource .card-title { min-height: 2.7em; }
+.resource p { margin: 0 0 22px; font-size: 18px; line-height: 1.45; }
+.resource .more { margin-top: auto; font-weight: 700; font-size: 18px; color: var(--tan); text-underline-offset: 3px; }
+.resource .more:hover { color: var(--navy); }
+
+.press-logos { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 28px 56px; margin-top: 30px; }
+.press-logos a { display: block; transition: opacity .2s; }
+.press-logos a:hover { opacity: .8; }
+.press-logos .sfn img { width: 375px; height: auto; }
+.press-logos .mazing img { width: 142px; height: auto; }
+
+/* Footer */
+.site-footer { text-align: center; padding: 26px 0 30px; background: #fff; }
+.site-footer .social { display: flex; justify-content: center; gap: 18px; margin-bottom: 14px; }
+.site-footer .social a { display: inline-flex; width: 34px; height: 34px; align-items: center; justify-content: center; color: #000; }
+.site-footer .social svg { width: 100%; height: 100%; fill: currentColor; }
+.site-footer small { font-family: var(--sans); font-size: 12px; letter-spacing: 0.02em; }
+
+/* Team page */
+.page-team { background: #f7f7f7; }
+.banner { height: clamp(200px, 26vw, 330px); overflow: hidden; }
+.banner img { width: 100%; height: 100%; object-fit: cover; object-position: center 22%; }
+.profile { text-align: center; padding: 56px 0 72px; }
+.profile .portrait { width: 230px; height: 230px; border-radius: 50%; object-fit: cover; margin: 0 auto 22px; }
+.profile h1 { font-family: "Bodoni Moda", Didot, "Bodoni 72", serif; font-style: italic; font-weight: 400; font-size: 22px; margin: 0 0 14px; color: #0f0f0f; }
+.profile .in { display: inline-flex; width: 38px; height: 38px; color: #8a8a8a; margin-bottom: 30px; }
+.profile .in:hover { color: var(--navy); }
+.profile .in svg { width: 100%; height: 100%; fill: currentColor; }
+.bio { max-width: 715px; margin: 0 auto; text-align: left; font-size: 18px; line-height: 1.5; }
+.bio p { margin: 0 0 1.25em; }
+
+/* Contact page */
+.contact { display: grid; grid-template-columns: 1fr 1.08fr; gap: 0 36px; align-items: start; padding: 26px 0 72px; }
+.contact-visual { position: relative; }
+.contact-visual img { width: 100%; height: auto; }
+.contact-visual h1 { position: absolute; top: 18px; right: 22px; margin: 0; font-family: var(--serif); font-weight: 400; font-size: 38px; color: var(--slate); }
+.contact-copy p { margin: 0 0 1.1em; font-size: 20px; line-height: 1.45; }
+.form { margin-top: 26px; font-family: var(--sans); }
+.form .row { display: grid; grid-template-columns: 1fr 1fr; gap: 0 28px; }
+.form .field { margin-bottom: 16px; }
+.form label { display: block; font-size: 13px; color: var(--ink); margin-bottom: 6px; }
+.form input, .form textarea { width: 100%; font: 16px/1.4 var(--sans); color: var(--ink); border: 1px solid #8f8f8f; border-radius: 0; padding: 7px 10px; background: #fff; }
+.form textarea { min-height: 110px; resize: vertical; }
+.form input:focus, .form textarea:focus { outline: 2px solid var(--navy); outline-offset: 1px; border-color: var(--navy); }
+.form .email-field { max-width: calc(50% - 14px); }
+.btn { display: inline-block; min-width: 290px; background: var(--slate); color: #fff; border: 0; border-radius: 999px; padding: 12px 28px; font: 600 13px/1 var(--sans); letter-spacing: 0.28em; text-transform: uppercase; cursor: pointer; }
+.btn:hover { background: var(--navy); }
+.form .note { font-size: 13px; color: #5f5f5f; margin: 10px 0 0; }
+
+/* 404 */
+.notfound { text-align: center; padding: 90px 0 110px; }
+.notfound p { margin: 0 0 18px; }
+
+/* Responsive */
+@media (max-width: 900px) {
+  .grid-3 { grid-template-columns: 1fr 1fr; }
+  .contact { grid-template-columns: 1fr; gap: 28px; }
+  .contact-visual { max-width: 520px; margin: 0 auto; }
+}
+@media (max-width: 680px) {
+  body { font-size: 18px; }
+  .site-header .logo img { width: 260px; }
+  .site-nav ul { gap: 4px 20px; }
+  .site-nav a { font-size: 14px; }
+  .hero { min-height: 300px; }
+  .hero h1 { font-size: 28px; bottom: 24px; }
+  .section { padding: 54px 0; }
+  .h-section { font-size: 30px; }
+  .grid-2, .grid-3, .criteria { grid-template-columns: 1fr; }
+  .quote { padding: 28px 24px; }
+  .press-logos .sfn img { width: 290px; }
+  .form .row { grid-template-columns: 1fr; }
+  .form .email-field { max-width: none; }
+  .btn { width: 100%; min-width: 0; }
+  .contact-visual h1 { font-size: 30px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
